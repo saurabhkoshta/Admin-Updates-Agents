@@ -2,7 +2,7 @@
 
 <img src="icon.png" alt="Admin Updates Agent icon" width="180">
 
-A **chat-only Copilot Studio agent** for Microsoft 365 and Azure administrators. Ask about a specific product, request updates across all products, or investigate a change using tenant communications, public release information, and Microsoft Learn.
+A Copilot Studio agent for Microsoft 365 and Azure administrators. Ask about a specific product, investigate a change across sources, build an HTML dashboard, or optionally run a weekly report from Power Automate.
 
 This is an independent community reference implementation. It is not developed, endorsed, or supported by Microsoft.
 
@@ -14,7 +14,7 @@ This is an independent community reference implementation. It is not developed, 
 - Correlate public changes with tenant evidence without confusing their authority.
 - Produce an on-demand briefing in chat for the products and time range you ask for.
 
-**No subscriptions or scheduled delivery.** There is no custom subscription table, digest flow, digest security role, delivery account, or email-domain configuration. The agent does not send email or post Teams cards. Using Teams as a chat channel is separate from automated Teams delivery.
+The agent does not create schedules, save subscriptions, or post to Teams. Only the explicit weekly send task can use the optional email tool. Power Automate owns the schedule.
 
 Product choices apply to the conversation. They are not saved as subscription preferences across conversations. No product selection is required before chatting.
 
@@ -33,7 +33,13 @@ Use the [25 natural-language test cases](evals/routing-test-set.csv) to check th
 
 See [evaluation setup](SETUP.md#evaluate-natural-language-routing) for import instructions and actual tool-trace checks. Response quality alone does not prove correct tool routing.
 
-## Install
+## Set up the current agent
+
+Follow the [manual setup guide](SETUP-CURRENT.md). It includes the [exact agent instruction text](AGENT-INSTRUCTIONS.md), links to Microsoft's instructions for all three MCP servers, and instructions for [calling the agent from Power Automate](SETUP-CURRENT.md#optional-weekly-report-workflow). No new connector exports, connection references, solution packages, or workflow artifacts are needed.
+
+## Legacy chat-only package
+
+The steps below apply only to the previous chat-only release. The ZIP, legacy setup guide, and [HTML architecture dashboard](https://saurabhkoshta.github.io/Admin-Updates-Agents/) describe that release, not the dashboard and automation behavior in the current instructions.
 
 1. Download [AdminUpdatesAgents_1_2_0_0.zip](https://github.com/saurabhkoshta/Admin-Updates-Agents/releases/latest/download/AdminUpdatesAgents_1_2_0_0.zip) from the [latest release](https://github.com/saurabhkoshta/Admin-Updates-Agents/releases/latest) and verify it against [SHA256SUMS.txt](https://github.com/saurabhkoshta/Admin-Updates-Agents/releases/latest/download/SHA256SUMS.txt).
 2. Import it through **Power Apps > Solutions > Import solution**.
@@ -46,7 +52,7 @@ Copilot Studio and its Power Platform environment still have their normal platfo
 
 The archive is an unmanaged solution. The filename and solution version are `1.2.0.0`; verify the checksum to identify this chat-only build. Earlier releases (v1.0.0 and v1.1.0) are archived and contain the older digest-enabled package. Do not use them. The same package and checksum are also in the [solution/](solution) folder of this repository.
 
-## Architecture
+## Chat evidence routing
 
 ```mermaid
 flowchart LR
@@ -70,7 +76,7 @@ Public information alone does not prove tenant impact. Source IDs, dates, status
 
 ### HTML architecture view
 
-**[View the live architecture dashboard](https://saurabhkoshta.github.io/Admin-Updates-Agents/)** for the architecture, example requests, source roles, component inventory, and setup checklist.
+**[View the legacy chat-only architecture dashboard](https://saurabhkoshta.github.io/Admin-Updates-Agents/)** for the original chat-only setup and component inventory.
 
 The dashboard source is [docs/index.html](docs/index.html). GitHub's file browser shows HTML as source code, so use the live link above. It is served by GitHub Pages from the `docs/` folder on `main`.
 
@@ -78,11 +84,13 @@ The dashboard source is [docs/index.html](docs/index.html). GitHub's file browse
 
 | Path | Contents |
 | --- | --- |
-| `settings.mcs.yml` | Agent identity, authentication, model, and instructions |
+| `AGENT-INSTRUCTIONS.md` | Current agent instructions to copy into Copilot Studio |
+| `settings.mcs.yml` | Current instruction block in the existing public YAML; other settings are not a tenant export |
 | `behaviors/cross-source-investigation/` | Cross-source investigation behavior |
-| `capabilities/tools/` | Three MCP tool bindings |
-| `connectors/` | Sanitized custom connector definitions |
-| `infrastructure/connections/` | Three agent connection reference mappings |
+| `behaviors/copilot-exec-dashboard/` | Dashboard skill instructions and reference text |
+| `capabilities/tools/` | Existing chat-only MCP tool bindings, not used by the manual setup |
+| `connectors/` | Existing sanitized chat-only connector definitions |
+| `infrastructure/connections/` | Existing chat-only connection reference mappings |
 | `settings/` | Additional Copilot Studio settings |
 | `docs/` | HTML architecture dashboard |
 | `evals/` | Natural-language routing evaluation CSV, capability expectations and local validation |

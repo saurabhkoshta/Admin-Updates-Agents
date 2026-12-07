@@ -12,7 +12,7 @@ If private reporting is unavailable, contact the repository owner privately thro
 
 ## Deployment responsibility
 
-This repository is a chat-only reference implementation. Deployers are responsible for reviewing connector permissions, authentication settings, conversation retention, sharing scope, and compliance requirements in their own tenant.
+Deployers are responsible for reviewing connector permissions, authentication settings, conversation retention, sharing scope, and compliance requirements in their own tenant. The [manual setup guide](SETUP-CURRENT.md) describes the current agent; the older import package is chat-only.
 
 Before deployment:
 
@@ -24,7 +24,7 @@ Before deployment:
 - Restrict the agent to an explicitly approved administrator security group. Keep owner-only access until that group is configured, and test with both a permitted user and a nonmember in the intended channel.
 - Use a dedicated Enterprise service account with only the required Message Center and Service Health access. Service Support Administrator also grants support-ticket permissions; the agent must still expose only read-only MCP operations.
 - Keep service-account credentials in an approved vault, retain MFA and Conditional Access, and arrange ownership, revocation, and reconnection procedures. Do not commit user credentials, connection tokens, or tenant-bound authentication configuration.
-- Confirm there are no subscription, email, Teams posting, or scheduled-delivery tools in the imported chat-only agent.
+- Confirm there are no subscription, email, Teams posting, or scheduled-delivery tools in the imported chat-only agent. For the current agent, leave email disconnected unless the optional reporting workflow is approved. Its task marker is not authentication. Restrict access to callers authorized to use the configured sender and recipients.
 - Review logs and diagnostics before sharing them because they may contain tenant or user data.
 
 The chat-only package does not contain a custom subscription table or digest automation. Importing it over an older unmanaged installation does not delete the old components. See [SETUP.md](SETUP.md#existing-digest-enabled-installations) before removing legacy flows or subscription data.

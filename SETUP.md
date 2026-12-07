@@ -1,5 +1,7 @@
 # Setup Guide
 
+This guide covers the legacy chat-only package. For the current agent, see the [manual setup guide](SETUP-CURRENT.md).
+
 This package installs the **chat-only Admin Updates Agent**. Its only functional integrations are the three MCP evidence sources. It does not include personal subscriptions or automated digest delivery.
 
 ## 1. Prepare an environment
