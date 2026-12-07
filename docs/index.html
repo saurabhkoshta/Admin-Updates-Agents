@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Chat-only architecture and setup for the Admin Updates Agent. Three evidence sources, no custom subscription storage or scheduled delivery.">
-  <title>Admin Updates Agent | Chat-only architecture</title>
+  <meta name="description" content="Evidence routing and manual setup for the Admin Updates Agent.">
+  <title>Admin Updates Agent | Architecture and setup</title>
   <script>
     (() => {
       const param = new URLSearchParams(window.location.search).get("scoutTheme");
@@ -190,32 +190,32 @@
     <section id="overview">
       <div class="hero">
         <div>
-          <p class="eyebrow">Copilot Studio / chat-only</p>
+          <p class="eyebrow">Copilot Studio / admin research</p>
           <h1>Three sources.<br>One admin conversation.</h1>
-          <p class="lead">Understand Microsoft 365 and Azure changes without configuring a subscription database or a scheduled digest. Ask, investigate, and get a source-attributed answer in chat.</p>
+          <p class="lead">Ask about Microsoft 365 and Azure changes, investigate across three sources, and get a source-attributed answer in chat.</p>
           <div class="actions">
-            <a class="cta" href="https://github.com/saurabhkoshta/Admin-Updates-Agents/releases/latest/download/AdminUpdatesAgents_1_2_0_0.zip">Download solution</a>
-                        <a class="cta secondary" href="https://github.com/saurabhkoshta/Admin-Updates-Agents/blob/main/SETUP.md">Read setup guide</a>
+            <a class="cta" href="https://github.com/saurabhkoshta/Admin-Updates-Agents/blob/main/SETUP-CURRENT.md">Read setup guide</a>
+            <a class="cta secondary" href="https://github.com/saurabhkoshta/Admin-Updates-Agents/blob/main/AGENT-INSTRUCTIONS.md">View agent instructions</a>
           </div>
           <p class="small muted">Community reference implementation. Not developed, endorsed, or supported by Microsoft.</p>
         </div>
         <aside class="panel" aria-labelledby="simpleTitle">
-          <p class="eyebrow">A smaller installation</p>
-          <h2 id="simpleTitle">Just the research agent</h2>
+          <p class="eyebrow">What the agent covers</p>
+          <h2 id="simpleTitle">Research and briefings</h2>
           <ul>
             <li>Message Center and Service Health</li>
             <li>Microsoft 365 Roadmap and Azure Updates</li>
             <li>Official Microsoft Learn guidance</li>
             <li>On-demand product or all-product briefings</li>
           </ul>
-          <p class="small muted" style="margin:16px 0 0">No saved preferences, background jobs, email delivery, or Teams posting tools.</p>
+          <p class="small muted" style="margin:16px 0 0">No saved subscriptions or Teams posting. An optional weekly workflow runs from Power Automate.</p>
         </aside>
       </div>
-      <div class="stats" aria-label="Package scope">
+      <div class="stats" aria-label="Agent scope">
         <div class="stat"><strong>3</strong><span>MCP evidence sources</span></div>
-        <div class="stat"><strong>1</strong><span>Cross-source behavior</span></div>
+        <div class="stat"><strong>2</strong><span>Reusable skills</span></div>
         <div class="stat"><strong>0</strong><span>Custom subscription tables</span></div>
-        <div class="stat"><strong>0</strong><span>Scheduled flows</span></div>
+        <div class="stat"><strong>1</strong><span>Optional reporting workflow</span></div>
       </div>
     </section>
 
@@ -225,8 +225,8 @@
       <p class="muted">The agent routes the request to the sources that can answer it. Supporting searches add evidence, not assumed tenant impact.</p>
       <div class="panel diagram">
         <svg viewBox="0 0 1080 330" role="img" aria-labelledby="archTitle archDesc">
-          <title id="archTitle">Chat-only Admin Updates Agent architecture</title>
-          <desc id="archDesc">An approved administrator signs in and asks the agent a question. Centrally managed agent-author connections query Enterprise for tenant evidence, Release Communication for public updates, and Microsoft Learn for documentation. A grounded answer returns to the chat. Users do not need agent-editing access or individual tool connections. There is no subscription database or scheduled delivery.</desc>
+          <title id="archTitle">Admin Updates Agent chat evidence routing</title>
+          <desc id="archDesc">An approved administrator signs in and asks the agent a question. The agent queries Enterprise for tenant evidence, Release Communication for public updates, and Microsoft Learn for documentation. A grounded answer returns to the chat.</desc>
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--cp-border-strong)"/></marker>
             <marker id="replyArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--cp-accent)"/></marker>
@@ -238,7 +238,7 @@
           <rect class="agent" x="320" y="96" width="280" height="108" rx="16"/>
           <text x="460" y="130" text-anchor="middle" font-size="18" font-weight="700">Admin Updates Agent</text>
           <text class="hint" x="460" y="154" text-anchor="middle">Route, retrieve, correlate, explain</text>
-          <text class="hint" x="460" y="178" text-anchor="middle">Microsoft sign-in / shared connections</text>
+          <text class="hint" x="460" y="178" text-anchor="middle">Microsoft sign-in / connected tools</text>
           <rect x="712" y="24" width="338" height="68" rx="10"/>
           <text x="881" y="51" text-anchor="middle" font-size="16" font-weight="700">MCP Server for Enterprise</text>
           <text class="hint" x="881" y="73" text-anchor="middle">Tenant Message Center + Service Health</text>
@@ -287,46 +287,44 @@
         <article class="prompt"><p class="label">Tenant relevance</p><blockquote>"Is this roadmap feature rolling out to our tenant?"</blockquote><p>Correlate public information with tenant evidence. Do not infer tenant impact from the public roadmap alone.</p></article>
         <article class="prompt"><p class="label">Technical guidance</p><blockquote>"What are the prerequisites and known issues for this change?"</blockquote><p>Find clearly matching official documentation and link to the source.</p></article>
       </div>
-      <div class="notice"><p><strong>On demand, not scheduled.</strong> The agent can write a briefing here in chat. It cannot subscribe you, save a schedule, email a digest, or post it to a Teams channel later.</p></div>
+      <div class="notice"><p><strong>On demand in chat.</strong> The agent can write a briefing without saving a subscription or schedule. Only the explicit weekly send task can use the optional email tool.</p></div>
     </section>
 
     <section id="inventory">
       <p class="eyebrow">03 / components</p>
-      <h2>The package is the research experience.</h2>
+      <h2>Instructions, skills, and evidence sources.</h2>
       <label for="inventoryFilter" class="small">Find a component</label><br>
       <input id="inventoryFilter" class="filter" type="search" placeholder="Search components">
-      <p id="inventoryCount" class="small muted" role="status">8 components shown</p>
+      <p id="inventoryCount" class="small muted" role="status">7 components shown</p>
       <div class="panel table-wrap">
         <table>
           <thead><tr><th scope="col">Component</th><th scope="col">Purpose</th><th scope="col">Source</th></tr></thead>
           <tbody id="inventoryRows">
-            <tr><td>Admin Updates Agent</td><td>Authentication, routing, grounding, and response instructions</td><td><a href="https://github.com/saurabhkoshta/Admin-Updates-Agents/blob/main/settings.mcs.yml">Agent settings</a></td></tr>
+            <tr><td>Admin Updates Agent</td><td>Routing, grounding, and response instructions</td><td><a href="https://github.com/saurabhkoshta/Admin-Updates-Agents/blob/main/AGENT-INSTRUCTIONS.md">Agent instructions</a></td></tr>
             <tr><td>cross-source-investigation</td><td>Evidence correlation and current-status checks</td><td><a href="https://github.com/saurabhkoshta/Admin-Updates-Agents/blob/main/behaviors/cross-source-investigation/SKILL.md">Behavior</a></td></tr>
-            <tr><td>MCP Server for Enterprise</td><td>Message Center and Service Health</td><td><a href="https://github.com/saurabhkoshta/Admin-Updates-Agents/blob/main/capabilities/tools/MCP-Server-for-Enterprise_PPB.mcs.yml">Tool binding</a></td></tr>
-            <tr><td>Release Communication Server</td><td>Microsoft 365 Roadmap and Azure Updates</td><td><a href="https://github.com/saurabhkoshta/Admin-Updates-Agents/blob/main/capabilities/tools/ReleaseCommunicationMCP_6bY.mcs.yml">Tool binding</a></td></tr>
-            <tr><td>Microsoft Learn Docs MCP Server</td><td>Official documentation and guidance</td><td><a href="https://github.com/saurabhkoshta/Admin-Updates-Agents/blob/main/capabilities/tools/MicrosoftLearnDocsMCP-MicrosoftLearnDocsMCPServer_mZQ.mcs.yml">Tool binding</a></td></tr>
-            <tr><td>Two custom connectors</td><td>Sanitized Enterprise and Release connector definitions</td><td><a href="https://github.com/saurabhkoshta/Admin-Updates-Agents/tree/main/connectors">Connectors</a></td></tr>
-            <tr><td>Three connection references</td><td>Bind the evidence sources in your environment</td><td><a href="https://github.com/saurabhkoshta/Admin-Updates-Agents/tree/main/infrastructure/connections">Connection mappings</a></td></tr>
-            <tr><td>Unmanaged chat-only solution</td><td>Agent, behavior, MCP bindings, and connectors. No custom table, flow, digest roles, or environment variables.</td><td><a href="https://github.com/saurabhkoshta/Admin-Updates-Agents/releases/latest/download/AdminUpdatesAgents_1_2_0_0.zip">Importable ZIP</a></td></tr>
+            <tr><td>Shareable Dashboard Builder</td><td>Build and validate a portable HTML dashboard</td><td><a href="https://github.com/saurabhkoshta/Admin-Updates-Agents/blob/main/behaviors/copilot-exec-dashboard/SKILL.md">Skill</a></td></tr>
+            <tr><td>Enterprise MCP</td><td>Message Center and Service Health through an approved endpoint</td><td><a href="https://github.com/saurabhkoshta/Admin-Updates-Agents/blob/main/SETUP-CURRENT.md#2-connect-the-three-mcp-servers">MCP setup</a></td></tr>
+            <tr><td>Release Communication Server</td><td>Microsoft 365 Roadmap and Azure Updates</td><td><a href="https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp?view=o365-worldwide">Microsoft Learn</a></td></tr>
+            <tr><td>Microsoft Learn Docs MCP Server</td><td>Official documentation and guidance</td><td><a href="https://learn.microsoft.com/en-us/training/support/mcp">Microsoft Learn</a></td></tr>
+            <tr><td>Optional Power Automate flow</td><td>Call the agent on a weekly schedule</td><td><a href="https://github.com/saurabhkoshta/Admin-Updates-Agents/blob/main/SETUP-CURRENT.md#optional-weekly-report-workflow">Workflow setup</a></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="small muted">Filename and solution version are 1.2.0.0. Verify the download against the <a href="https://github.com/saurabhkoshta/Admin-Updates-Agents/releases/latest/download/SHA256SUMS.txt">checksum</a>. Earlier releases are archived and contain the older digest-enabled package.</p>
     </section>
 
     <section id="setup">
       <p class="eyebrow">04 / setup</p>
-      <h2>Import, connect, test.</h2>
-      <p class="muted">The three MCP integrations still need access and authorization. There is no subscription data model or delivery pipeline to configure. Full steps are in <a href="https://github.com/saurabhkoshta/Admin-Updates-Agents/blob/main/SETUP.md">SETUP.md</a>.</p>
+      <h2>Create, connect, test.</h2>
+      <p class="muted">Follow the <a href="https://github.com/saurabhkoshta/Admin-Updates-Agents/blob/main/SETUP-CURRENT.md">manual setup guide</a> to configure the agent in your own environment. No solution import is required.</p>
       <div class="panel">
         <p id="checklistStatus" class="small" role="status">0 of 5 steps checked</p>
         <div id="progress" class="progress" role="progressbar" aria-label="Setup checklist" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><div id="progressFill"></div></div>
         <ul class="checklist">
-          <li><label><input type="checkbox"><span><strong>Prepare a development environment.</strong> Confirm Copilot Studio licensing, import permissions, and access to the evidence sources.</span></label></li>
-          <li><label><input type="checkbox"><span><strong>Verify and import the chat-only ZIP.</strong> Compare its SHA256 with the file from the same branch. Do not use GitHub's source ZIP.</span></label></li>
-          <li><label><input type="checkbox"><span><strong>Configure the three shared connections.</strong> Use your tenant's domain and OAuth configuration. Sign in to Enterprise as a dedicated service account, select Agent author authentication, and test each evidence source.</span></label></li>
+          <li><label><input type="checkbox"><span><strong>Prepare a development environment.</strong> Confirm Copilot Studio licensing, maker permissions, and access to the evidence sources.</span></label></li>
+          <li><label><input type="checkbox"><span><strong>Create the agent.</strong> Add the agent instructions and both skills.</span></label></li>
+          <li><label><input type="checkbox"><span><strong>Connect the three MCP servers.</strong> Use approved endpoints and verify each evidence source.</span></label></li>
           <li><label><input type="checkbox"><span><strong>Select a supported model and test in chat.</strong> Try a product-specific briefing, all products, conflicting evidence, and denied access.</span></label></li>
-          <li><label><input type="checkbox"><span><strong>Publish and share deliberately.</strong> Configure your intended chat channels separately. No scheduled flow needs enabling.</span></label></li>
+          <li><label><input type="checkbox"><span><strong>Publish and share deliberately.</strong> Restrict access to approved administrators. Configure the optional reporting flow separately if needed.</span></label></li>
         </ul>
         <p class="small muted" style="margin:16px 0 0">Checklist progress lasts only while this page is open. It does not inspect or configure your environment.</p>
       </div>
@@ -334,17 +332,16 @@
 
     <section id="boundaries">
       <p class="eyebrow">05 / boundaries</p>
-      <h2>What this simplification does and does not change.</h2>
-      <details open><summary>Shared connections require restricted agent access</summary><p>The agent requires Microsoft sign-in and uses centrally managed Agent author authentication for all three MCP tools. Approved administrators can chat without Copilot Studio editing access or individual tool connections. They share the Enterprise service account's data access, not their individual tenant permissions. Restrict use to an approved administrator security group, keep credentials in an approved vault, and retain MFA and Conditional Access. Review actual connector and MCP permissions; research-only instructions do not reduce an overly broad permission grant.</p></details>
+      <h2>Access and evidence limits.</h2>
+      <details open><summary>Shared connections require restricted agent access</summary><p>Require Microsoft sign-in. If you select Agent author authentication, callers share the connection identity's access, not their individual tenant permissions. Restrict use to an approved administrator security group, keep credentials in an approved vault, and retain MFA and Conditional Access. Review actual connector and MCP permissions; research-only instructions do not reduce an overly broad permission grant.</p></details>
       <details><summary>No custom subscription table is not the same as no Dataverse platform dependency</summary><p>The subscription data model is removed. Copilot Studio and its Power Platform environment still have their normal licensing and platform requirements.</p></details>
-      <details><summary>An old unmanaged installation is not automatically cleaned up</summary><p>Importing a smaller unmanaged package does not remove components already installed by the old digest solution. Turn off old scheduled flows, back up data, and review dependencies before removing old tables, roles, environment variables, or unused connections. See <a href="https://github.com/saurabhkoshta/Admin-Updates-Agents/blob/main/SETUP.md#existing-digest-enabled-installations">the migration guidance</a>.</p></details>
       <details><summary>Briefings are evidence-based, not a guarantee of exhaustive coverage</summary><p>The agent can only use the records the sources return. Responses should state the reporting period, unavailable sources, and retrieval limitations. Public roadmap information alone never establishes tenant impact.</p></details>
       <details><summary>Viewing this HTML on GitHub</summary><p>GitHub's repository file view shows source code. Download and open this file locally to use the dashboard. Hosting it with GitHub Pages is a separate configuration step.</p></details>
     </section>
   </main>
   <footer>
     <div class="wrap">
-      <p><a href="https://github.com/saurabhkoshta/Admin-Updates-Agents">Repository overview</a><a href="https://github.com/saurabhkoshta/Admin-Updates-Agents/blob/main/SETUP.md">Setup guide</a><a href="https://github.com/saurabhkoshta/Admin-Updates-Agents/blob/main/SECURITY.md">Security</a><a href="https://github.com/saurabhkoshta/Admin-Updates-Agents/blob/main/LICENSE">MIT license</a></p>
+      <p><a href="https://github.com/saurabhkoshta/Admin-Updates-Agents">Repository overview</a><a href="https://github.com/saurabhkoshta/Admin-Updates-Agents/blob/main/SETUP-CURRENT.md">Setup guide</a><a href="https://github.com/saurabhkoshta/Admin-Updates-Agents/blob/main/SECURITY.md">Security</a><a href="https://github.com/saurabhkoshta/Admin-Updates-Agents/blob/main/LICENSE">MIT license</a></p>
       <p>Admin Updates Agent. Independent community reference implementation. No external scripts, stylesheets, or data requests are required to render this page.</p>
     </div>
   </footer>

@@ -29,28 +29,13 @@ An all-products request means no product filter, not a guarantee that a source r
 
 ## Routing evaluations
 
-Use the [25 natural-language test cases](evals/routing-test-set.csv) to check that ordinary admin questions reach the right sources without naming a server. The [capability expectations](evals/routing-expectations.csv) cover single-source lookups, combined investigations, past-dated roadmap verification, clarification and chat-only boundaries.
+Use the [25 natural-language test cases](evals/routing-test-set.csv) to check that ordinary admin questions reach the right sources without naming a server. The [capability expectations](evals/routing-expectations.csv) cover single-source lookups, combined investigations, past-dated roadmap verification, clarification, and unsupported delivery requests.
 
-See [evaluation setup](SETUP.md#evaluate-natural-language-routing) for import instructions and actual tool-trace checks. Response quality alone does not prove correct tool routing.
+See [evaluation setup](SETUP-CURRENT.md#evaluate-natural-language-routing) for import instructions and actual tool-trace checks. Response quality alone does not prove correct tool routing.
 
 ## Set up the current agent
 
 Follow the [manual setup guide](SETUP-CURRENT.md). It includes the [exact agent instruction text](AGENT-INSTRUCTIONS.md), links to Microsoft's instructions for all three MCP servers, and instructions for [calling the agent from Power Automate](SETUP-CURRENT.md#optional-weekly-report-workflow). No new connector exports, connection references, solution packages, or workflow artifacts are needed.
-
-## Legacy chat-only package
-
-The steps below apply only to the previous chat-only release. The ZIP, legacy setup guide, and [HTML architecture dashboard](https://saurabhkoshta.github.io/Admin-Updates-Agents/) describe that release, not the dashboard and automation behavior in the current instructions.
-
-1. Download [AdminUpdatesAgents_1_2_0_0.zip](https://github.com/saurabhkoshta/Admin-Updates-Agents/releases/latest/download/AdminUpdatesAgents_1_2_0_0.zip) from the [latest release](https://github.com/saurabhkoshta/Admin-Updates-Agents/releases/latest) and verify it against [SHA256SUMS.txt](https://github.com/saurabhkoshta/Admin-Updates-Agents/releases/latest/download/SHA256SUMS.txt).
-2. Import it through **Power Apps > Solutions > Import solution**.
-3. Configure the three centrally managed evidence-source connections, select an available model, and test.
-4. Publish and share the agent only with the approved administrator security group when ready.
-
-See [SETUP.md](SETUP.md) for the connection and permission steps, including guidance for an existing installation.
-
-Copilot Studio and its Power Platform environment still have their normal platform and licensing requirements. Removing the custom subscription table does not remove any Dataverse requirement imposed by the platform.
-
-The archive is an unmanaged solution. The filename and solution version are `1.2.0.0`; verify the checksum to identify this chat-only build. Earlier releases (v1.0.0 and v1.1.0) are archived and contain the older digest-enabled package. Do not use them. The same package and checksum are also in the [solution/](solution) folder of this repository.
 
 ## Chat evidence routing
 
@@ -76,7 +61,7 @@ Public information alone does not prove tenant impact. Source IDs, dates, status
 
 ### HTML architecture view
 
-**[View the legacy chat-only architecture dashboard](https://saurabhkoshta.github.io/Admin-Updates-Agents/)** for the original chat-only setup and component inventory.
+**[View the architecture dashboard](https://saurabhkoshta.github.io/Admin-Updates-Agents/)** for evidence routing, examples, and the manual setup checklist.
 
 The dashboard source is [docs/index.html](docs/index.html). GitHub's file browser shows HTML as source code, so use the live link above. It is served by GitHub Pages from the `docs/` folder on `main`.
 
@@ -84,6 +69,7 @@ The dashboard source is [docs/index.html](docs/index.html). GitHub's file browse
 
 | Path | Contents |
 | --- | --- |
+| `SETUP-CURRENT.md` | Manual setup and optional weekly report workflow |
 | `AGENT-INSTRUCTIONS.md` | Current agent instructions to copy into Copilot Studio |
 | `settings.mcs.yml` | Current instruction block in the existing public YAML; other settings are not a tenant export |
 | `behaviors/cross-source-investigation/` | Cross-source investigation behavior |
@@ -94,15 +80,10 @@ The dashboard source is [docs/index.html](docs/index.html). GitHub's file browse
 | `settings/` | Additional Copilot Studio settings |
 | `docs/` | HTML architecture dashboard |
 | `evals/` | Natural-language routing evaluation CSV, capability expectations and local validation |
-| `solution/` | Importable chat-only solution and checksum |
 
 ## Security and contributions
 
-The agent requires Microsoft sign-in and uses centrally managed **Agent author authentication** (`Maker`) for its three MCP tools. A maintainer configures the connections once. Administrators who chat with the agent do not need Copilot Studio editing access or individual tool connections.
-
-Enterprise MCP uses a dedicated service account with delegated access to the target tenant's Message Center and Service Health. An app registration identifies the connector but does not replace that user sign-in. Agent users share the connection's data access, not their individual tenant permissions. Restrict agent access to an approved administrator security group and review membership.
-
-Deployers must use their own tenant's domain and tenant-specific connector configuration. No service-account credentials or live connections are included in the package. See [SETUP.md](SETUP.md#3-configure-the-three-evidence-sources) for setup, permission requirements, and connection maintenance.
+Require Microsoft sign-in and restrict access to approved administrators. If you configure **Agent author authentication**, agent users share the connection's data access, not their individual tenant permissions. Create your own connections using the [MCP setup steps](SETUP-CURRENT.md#2-connect-the-three-mcp-servers).
 
 Read [SECURITY.md](SECURITY.md) before deployment and [CONTRIBUTING.md](CONTRIBUTING.md) before making changes.
 

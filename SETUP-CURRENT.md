@@ -1,6 +1,6 @@
 # Set up the Admin Updates Agent
 
-Recreate the current agent in your own Copilot Studio environment. The instructions are reusable; set up your own tools, identities, and workflow. Do not import the older chat-only ZIP for this setup.
+Recreate the current agent in your own Copilot Studio environment. The instructions are reusable; set up your own tools, identities, and workflow. No solution import is required.
 
 ## 1. Create the agent and add the instructions
 
@@ -21,6 +21,18 @@ Follow [Add an existing MCP server to a Copilot Studio agent](https://learn.micr
 Configure only the read operations needed by the agent. If you use agent-author authentication, every authorized caller can access data available to that shared identity. Limit what the connection can read and test with an approved user and a nonmember before sharing. See the [security policy](SECURITY.md).
 
 Test a tenant Message Center or Service Health lookup, a public release lookup, and an official documentation lookup. Then test a past-dated roadmap item and confirm the agent checks tenant and Microsoft Learn evidence before describing its current state. Inspect the tool activity as well as the answer.
+
+### Evaluate natural-language routing
+
+1. In your development agent, open **Evaluate > New evaluation > Single response** and upload only the [routing test set](evals/routing-test-set.csv). The [routing expectations](evals/routing-expectations.csv) are a rubric, not an import file.
+2. Use **General quality** to assess the answer and **Capability use** to check the required sources. Inspect the run trace for the operation and query target, including conditional searches for past-dated roadmap items. For forbidden sources, confirm no call was made.
+3. Keep routing failures distinct from permission or connection failures. An empty result can be valid if the query was correct and the response states the limitation. Do not publish tenant-specific evaluation results or raw traces.
+
+From the repository root, check the CSV files before importing:
+
+```powershell
+.\evals\Test-RoutingEvalSet.ps1 -TestSetPath .\evals\routing-test-set.csv -ExpectationsPath .\evals\routing-expectations.csv
+```
 
 ## Optional weekly report workflow
 
