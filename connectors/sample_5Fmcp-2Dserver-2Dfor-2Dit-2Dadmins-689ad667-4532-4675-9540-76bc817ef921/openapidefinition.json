@@ -1,0 +1,48 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "MCP Server for IT Admins",
+    "description": "Read tenant Message Center and Service Health information and other supported Microsoft Graph data with the signed-in user's permissions. Use read operations only.",
+    "version": "1.0.0"
+  },
+  "host": "mcp.svc.cloud.microsoft",
+  "basePath": "/",
+  "schemes": [
+    "https"
+  ],
+  "paths": {
+    "/admin": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Immediate Response"
+          }
+        },
+        "x-ms-agentic-protocol": "mcp-streamable-1.0",
+        "operationId": "InvokeServer",
+        "summary": "MCP Server for IT Admins",
+        "description": "Read tenant Message Center and Service Health information and other supported Microsoft Graph data with the signed-in user's permissions. Use read operations only."
+      }
+    }
+  },
+  "securityDefinitions": {
+    "oauth2-auth": {
+      "type": "oauth2",
+      "flow": "accessCode",
+      "authorizationUrl": "https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize",
+      "tokenUrl": "https://login.microsoftonline.com/organizations/oauth2/v2.0/token",
+      "scopes": {
+        "https://mcp.svc.cloud.microsoft/admin/MCP.Server.Access": "https://mcp.svc.cloud.microsoft/admin/MCP.Server.Access",
+        "https://mcp.svc.cloud.microsoft/admin/User.Read": "https://mcp.svc.cloud.microsoft/admin/User.Read"
+      }
+    }
+  },
+  "security": [
+    {
+      "oauth2-auth": [
+        "https://mcp.svc.cloud.microsoft/admin/MCP.Server.Access",
+        "https://mcp.svc.cloud.microsoft/admin/User.Read"
+      ]
+    }
+  ]
+}

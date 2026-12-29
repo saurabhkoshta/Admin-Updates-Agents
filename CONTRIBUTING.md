@@ -15,7 +15,7 @@ Keep changes focused and use the existing Copilot Studio YAML structure. Generat
 
 Behavior changes should preserve these guarantees:
 
-- Tenant impact comes only from the enterprise source.
+- Tenant impact comes only from Microsoft MCP Server for IT Admins.
 - Public roadmap information does not prove tenant availability.
 - Microsoft Learn provides documentation, not tenant applicability.
 - Conflicting source values remain visible and attributed.

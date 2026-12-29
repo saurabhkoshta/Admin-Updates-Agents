@@ -226,7 +226,7 @@
       <div class="panel diagram">
         <svg viewBox="0 0 1080 330" role="img" aria-labelledby="archTitle archDesc">
           <title id="archTitle">Admin Updates Agent chat evidence routing</title>
-          <desc id="archDesc">An approved administrator signs in and asks the agent a question. The agent queries Enterprise for tenant evidence, Release Communication for public updates, and Microsoft Learn for documentation. A grounded answer returns to the chat.</desc>
+          <desc id="archDesc">An approved administrator signs in and asks the agent a question. The agent queries IT Admins MCP for tenant evidence, Release Communication for public updates, and Microsoft Learn for documentation. A grounded answer returns to the chat.</desc>
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--cp-border-strong)"/></marker>
             <marker id="replyArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--cp-accent)"/></marker>
@@ -240,7 +240,7 @@
           <text class="hint" x="460" y="154" text-anchor="middle">Route, retrieve, correlate, explain</text>
           <text class="hint" x="460" y="178" text-anchor="middle">Microsoft sign-in / connected tools</text>
           <rect x="712" y="24" width="338" height="68" rx="10"/>
-          <text x="881" y="51" text-anchor="middle" font-size="16" font-weight="700">MCP Server for Enterprise</text>
+          <text x="881" y="51" text-anchor="middle" font-size="16" font-weight="700">Microsoft MCP Server for IT Admins</text>
           <text class="hint" x="881" y="73" text-anchor="middle">Tenant Message Center + Service Health</text>
           <rect x="712" y="116" width="338" height="68" rx="10"/>
           <text x="881" y="143" text-anchor="middle" font-size="16" font-weight="700">Release Communication Server</text>
@@ -259,7 +259,7 @@
         </svg>
       </div>
       <div class="source-tabs" role="tablist" aria-label="Evidence roles">
-        <button id="tenantTab" role="tab" aria-controls="tenantPanel" aria-selected="true"><strong>Tenant evidence</strong><span>Enterprise MCP</span></button>
+        <button id="tenantTab" role="tab" aria-controls="tenantPanel" aria-selected="true"><strong>Tenant evidence</strong><span>IT Admins MCP</span></button>
         <button id="publicTab" role="tab" aria-controls="publicPanel" aria-selected="false" tabindex="-1"><strong>Public release evidence</strong><span>Release Communication MCP</span></button>
         <button id="docsTab" role="tab" aria-controls="docsPanel" aria-selected="false" tabindex="-1"><strong>Documentation</strong><span>Microsoft Learn MCP</span></button>
       </div>
@@ -303,7 +303,7 @@
             <tr><td>Admin Updates Agent</td><td>Routing, grounding, and response instructions</td><td><a href="https://github.com/saurabhkoshta/Admin-Updates-Agents/blob/main/AGENT-INSTRUCTIONS.md">Agent instructions</a></td></tr>
             <tr><td>cross-source-investigation</td><td>Evidence correlation and current-status checks</td><td><a href="https://github.com/saurabhkoshta/Admin-Updates-Agents/blob/main/behaviors/cross-source-investigation/SKILL.md">Behavior</a></td></tr>
             <tr><td>Shareable Dashboard Builder</td><td>Build and validate a portable HTML dashboard</td><td><a href="https://github.com/saurabhkoshta/Admin-Updates-Agents/blob/main/behaviors/copilot-exec-dashboard/SKILL.md">Skill</a></td></tr>
-            <tr><td>Enterprise MCP</td><td>Message Center and Service Health through an approved endpoint</td><td><a href="https://github.com/saurabhkoshta/Admin-Updates-Agents/blob/main/SETUP-CURRENT.md#2-connect-the-three-mcp-servers">MCP setup</a></td></tr>
+            <tr><td>IT Admins MCP</td><td>Message Center and Service Health through an approved endpoint</td><td><a href="https://github.com/saurabhkoshta/Admin-Updates-Agents/blob/main/SETUP-CURRENT.md#2-connect-the-three-mcp-servers">MCP setup</a></td></tr>
             <tr><td>Release Communication Server</td><td>Microsoft 365 Roadmap and Azure Updates</td><td><a href="https://learn.microsoft.com/en-us/microsoft-365/admin/manage/mrc-mcp?view=o365-worldwide">Microsoft Learn</a></td></tr>
             <tr><td>Microsoft Learn Docs MCP Server</td><td>Official documentation and guidance</td><td><a href="https://learn.microsoft.com/en-us/training/support/mcp">Microsoft Learn</a></td></tr>
             <tr><td>Optional Power Automate flow</td><td>Call the agent on a weekly schedule</td><td><a href="https://github.com/saurabhkoshta/Admin-Updates-Agents/blob/main/SETUP-CURRENT.md#optional-weekly-report-workflow">Workflow setup</a></td></tr>

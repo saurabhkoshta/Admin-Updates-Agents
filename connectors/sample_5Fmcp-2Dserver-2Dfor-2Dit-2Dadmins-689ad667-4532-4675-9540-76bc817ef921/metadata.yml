@@ -1,0 +1,21 @@
+{
+  "connectorid": "689ad667-4532-4675-9540-76bc817ef921",
+  "name": "sample_5Fmcp-2Dserver-2Dfor-2Dit-2Dadmins",
+  "displayname": "MCP Server for IT Admins",
+  "description": "Read tenant Message Center and Service Health information and other supported Microsoft Graph data with the signed-in user's permissions. Use read operations only.",
+  "connectorinternalid": "shared_sample-5fmcp-2dserver-2dfor-2dit-2dadmins-publicconnector",
+  "openapidefinition": "connectors/sample_5Fmcp-2Dserver-2Dfor-2Dit-2Dadmins-689ad667-4532-4675-9540-76bc817ef921/openapidefinition.json",
+  "connectionparameters": "connectors/sample_5Fmcp-2Dserver-2Dfor-2Dit-2Dadmins-689ad667-4532-4675-9540-76bc817ef921/connectionparameters.json",
+  "connectionparametersets": "{\"uiDefinition\":{\"displayName\":\"Authentication Type\",\"description\":\"Type of authentication to be used.\"},\"values\":[{\"name\":\"oauth2-auth\",\"uiDefinition\":{\"displayName\":\"OAuth Connection\",\"description\":\"OAuth Connection\"},\"parameters\":{\"token\":{\"type\":\"oauthSetting\",\"oAuthSettings\":{\"identityProvider\":\"aad\",\"clientId\":\"00000000-0000-0000-0000-000000000000\",\"clientAssertionType\":\"GenericFederatedIdentityCredential\",\"scopes\":[\"https://mcp.svc.cloud.microsoft/admin/MCP.Server.Access\",\"https://mcp.svc.cloud.microsoft/admin/User.Read\"],\"redirectMode\":\"GlobalPerConnector\",\"redirectUrl\":\"https://global.consent.azure-apim.net/redirect/shared_sample-5fmcp-2dserver-2dfor-2dit-2dadmins-publicconnector\",\"properties\":{\"IsFirstParty\":\"False\",\"AzureActiveDirectoryResourceId\":\"https://mcp.svc.cloud.microsoft/admin\",\"IsOnbehalfofLoginSupported\":true,\"FederatedIdentityCredentials\":{\"Issuer\":\"https://login.microsoftonline.com/00000000-0000-0000-0000-000000000000/v2.0\",\"Subject\":\"/replace-with-target-tenant-federated-identity-subject\",\"Audience\":\"api://AzureADTokenExchange\"}},\"customParameters\":{\"LoginUri\":{\"value\":\"https://login.microsoftonline.com\"},\"TenantId\":{\"value\":\"00000000-0000-0000-0000-000000000000\"},\"ResourceUri\":{\"value\":\"https://mcp.svc.cloud.microsoft/admin\"},\"EnableOnbehalfOfLogin\":{\"value\":\"true\"},\"grantType\":{\"value\":\"authorization_code_with_federated_identity_credentials\"}}},\"uiDefinition\":{\"displayName\":\"OAuth Connection\",\"description\":\"OAuth Connection\",\"constraints\":{\"required\":\"true\",\"hidden\":\"false\"}}}},\"metadata\":{\"allowSharing\":false}}]}",
+  "policytemplateinstances": "connectors/sample_5Fmcp-2Dserver-2Dfor-2Dit-2Dadmins-689ad667-4532-4675-9540-76bc817ef921/policytemplateinstances.json",
+  "iconbrandcolor": "#007ee5",
+  "iconblob": "connectors/sample_5Fmcp-2Dserver-2Dfor-2Dit-2Dadmins-689ad667-4532-4675-9540-76bc817ef921/iconblob.png",
+  "connectortype": 1,
+  "statecode": 0,
+  "statuscode": 1,
+  "ismanaged": false,
+  "componentstate": 0,
+  "createdon": "2026-09-27T06:25:40Z",
+  "modifiedon": "2026-10-21T01:32:25Z",
+  "versionnumber": 2689446
+}

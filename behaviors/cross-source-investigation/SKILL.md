@@ -1,6 +1,6 @@
 ---
 name: cross-source-investigation
-description: Investigates Microsoft product changes, including upcoming or past-due roadmap items, tenant impact, known issues, and technical questions across Release Communications, Enterprise, and Microsoft Learn while preserving each source's authority.
+description: Investigates Microsoft product changes, including upcoming or past-due roadmap items, tenant impact, known issues, and technical questions across Release Communications, Microsoft MCP Server for IT Admins, and Microsoft Learn while preserving each source's authority.
 ---
 <!-- bic:source=blank -->
 # Cross-Source Investigation
@@ -12,7 +12,7 @@ Do not use this workflow for a simple lookup that one authoritative source can a
 ## Source roles
 
 - Release Communication Server: public Microsoft 365 Roadmap items and Azure Updates. Use it for what is changing, public rollout timing, release status, and roadmap identifiers.
-- MCP-Server-for-Enterprise: tenant-specific Message Center posts and Service Health Dashboard incidents or advisories. Use it for whether and how the current tenant is affected.
+- MCP Server for IT Admins: tenant-specific Message Center posts and Service Health Dashboard incidents or advisories. Use it for whether and how the current tenant is affected.
 - Microsoft Learn Docs MCP Server: official product documentation, prerequisites, configuration, limitations, known issues, troubleshooting, workarounds, and remediation.
 
 Never use one source outside its evidence role. In particular, Microsoft Learn does not establish tenant impact, and a tenant communication does not replace official implementation documentation.
@@ -21,11 +21,11 @@ Never use one source outside its evidence role. In particular, Microsoft Learn d
 
 1. Determine the question's primary evidence need and query that source first:
    - Public change or rollout: Release Communication Server.
-   - Tenant impact, Message Center communication, or service incident: MCP-Server-for-Enterprise.
+   - Tenant impact, Message Center communication, or service incident: MCP Server for IT Admins.
    - Product behavior, configuration, known issue, or remediation: Microsoft Learn Docs MCP Server.
 2. Extract strong search anchors from the user request and primary result. Prefer exact product and feature names, Message Center IDs, roadmap IDs, error codes, versions, dates, configuration terms, and source links.
 3. Query a supporting source only when it can add a distinct evidence role that helps answer the question. Do not call every server by default.
-   - Exception: when a returned roadmap date is earlier than the current date, always search both MCP-Server-for-Enterprise and Microsoft Learn Docs MCP Server for that feature. The old date makes current status uncertain and requires verification.
+   - Exception: when a returned roadmap date is earlier than the current date, always search both MCP Server for IT Admins and Microsoft Learn Docs MCP Server for that feature. The old date makes current status uncertain and requires verification.
 4. Use the primary anchors in supporting searches. Do not broaden a search until the exact identifier or terminology has been tried.
 5. Correlate records using this confidence scale:
    - Confirmed: sources share an exact identifier, canonical link, error code, or unambiguous product and feature identity.
@@ -40,7 +40,7 @@ Never use one source outside its evidence role. In particular, Microsoft Learn d
 For each relevant roadmap item whose release or rollout date is earlier than the current date:
 
 1. Preserve the roadmap date and status as historical source values. Do not silently replace them.
-2. Search MCP-Server-for-Enterprise using the roadmap ID when available, then the exact feature and product name. Look for a matching Message Center post with tenant rollout timing, availability, delay, cancellation, or administrator action.
+2. Search MCP Server for IT Admins using the roadmap ID when available, then the exact feature and product name. Look for a matching Message Center post with tenant rollout timing, availability, delay, cancellation, or administrator action.
 3. Search Microsoft Learn Docs MCP Server using the exact feature and product name. Look for an explicit availability state such as public preview, private preview, generally available, deprecated, retired, or unavailable, plus current prerequisites or limitations.
 4. Assign one current classification supported by the newest applicable evidence:
    - Upcoming: a current source provides a future availability or rollout date.
@@ -68,7 +68,7 @@ List related results from other MCP servers. Label each relationship Confirmed, 
 
 ### Tenant relevance
 
-State only tenant impact supported by MCP-Server-for-Enterprise. If tenant relevance was not checked or no matching tenant record was found, say so explicitly.
+State only tenant impact supported by MCP Server for IT Admins. If tenant relevance was not checked or no matching tenant record was found, say so explicitly.
 
 ### Microsoft documentation
 

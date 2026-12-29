@@ -1,0 +1,8 @@
+mcs.metadata:
+  componentName: MCP Server for IT Admins
+  description: Read tenant Message Center and Service Health information and other supported Microsoft Graph data with the signed-in user's permissions. Use read operations only.
+kind: McpTool
+authMode: Invoker
+connectionReference: sample_adminupdatesagent.cr.shared_sample-5fmcp-.publicitadminsconnection
+connectorId: /providers/Microsoft.PowerApps/apis/shared_sample-5fmcp-2dserver-2dfor-2dit-2dadmins-publicconnector
+operationId: InvokeServer

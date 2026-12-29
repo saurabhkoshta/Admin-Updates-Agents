@@ -42,10 +42,10 @@ Follow the [manual setup guide](SETUP-CURRENT.md). It includes the [exact agent 
 ```mermaid
 flowchart LR
     User[Administrator in chat] --> Agent[Admin Updates Agent]
-    Agent --> Enterprise[MCP Server for Enterprise]
+    Agent --> ITAdmins[Microsoft MCP Server for IT Admins]
     Agent --> Release[Release Communication Server]
     Agent --> Learn[Microsoft Learn Docs MCP Server]
-    Enterprise --> Tenant[Message Center and Service Health]
+    ITAdmins --> Tenant[Message Center and Service Health]
     Release --> Public[Microsoft 365 Roadmap and Azure Updates]
     Learn --> Docs[Official documentation]
     Agent --> Answer[Source-attributed answer in chat]
@@ -53,7 +53,7 @@ flowchart LR
 
 | Source | Evidence role |
 | --- | --- |
-| MCP Server for Enterprise | Tenant communications and service health |
+| Microsoft MCP Server for IT Admins | Tenant communications and service health |
 | Release Communication Server | Public releases and roadmap timing |
 | Microsoft Learn Docs MCP Server | Documented behavior, prerequisites, known issues, and procedures |
 

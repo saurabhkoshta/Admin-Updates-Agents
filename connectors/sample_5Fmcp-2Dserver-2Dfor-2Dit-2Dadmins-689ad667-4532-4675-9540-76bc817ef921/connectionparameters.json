@@ -1,22 +1,23 @@
-﻿{
+{
   "token": {
     "type": "oauthSetting",
     "oAuthSettings": {
       "identityProvider": "aad",
-      "clientId": "44a37776-6ae1-4d16-99b0-44ca005ffeb9",
+      "clientId": "00000000-0000-0000-0000-000000000000",
       "clientAssertionType": "GenericFederatedIdentityCredential",
       "scopes": [
-        "api://e8c77dc2-69b3-43f4-bc51-3213c9d915b4/.default"
+        "https://mcp.svc.cloud.microsoft/admin/MCP.Server.Access",
+        "https://mcp.svc.cloud.microsoft/admin/User.Read"
       ],
       "redirectMode": "GlobalPerConnector",
-      "redirectUrl": "https://global.consent.azure-apim.net/redirect/sample-5fmcp-2dserver-2dfor-2denterprise-publicconnector",
+      "redirectUrl": "https://global.consent.azure-apim.net/redirect/shared_sample-5fmcp-2dserver-2dfor-2dit-2dadmins-publicconnector",
       "properties": {
         "IsFirstParty": "False",
-        "AzureActiveDirectoryResourceId": "https://mcp.svc.cloud.microsoft/enterprise/",
+        "AzureActiveDirectoryResourceId": "https://mcp.svc.cloud.microsoft/admin",
         "IsOnbehalfofLoginSupported": true,
         "FederatedIdentityCredentials": {
           "Issuer": "https://login.microsoftonline.com/00000000-0000-0000-0000-000000000000/v2.0",
-                    "Subject": "/replace-with-target-tenant-federated-identity-subject",
+          "Subject": "/replace-with-target-tenant-federated-identity-subject",
           "Audience": "api://AzureADTokenExchange"
         }
       },
@@ -28,10 +29,10 @@
           "value": "00000000-0000-0000-0000-000000000000"
         },
         "ResourceUri": {
-          "value": "https://mcp.svc.cloud.microsoft/enterprise/"
+          "value": "https://mcp.svc.cloud.microsoft/admin"
         },
         "EnableOnbehalfOfLogin": {
-          "value": "false"
+          "value": "true"
         },
         "grantType": {
           "value": "authorization_code_with_federated_identity_credentials"

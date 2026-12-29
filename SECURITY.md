@@ -20,9 +20,9 @@ Before deployment:
 - Use least-privilege connector and tenant-data permissions. Review actual MCP operations, not just the agent's research-only instructions.
 - Retain integrated authentication and review the group sharing scope.
 - Keep `.mcs/` synchronization state and local environment files out of source control.
-- If you use agent-author (`Maker`) authentication, treat those connections as shared identities. Agent users can retrieve the tenant data available to the shared Enterprise connection, regardless of their individual Microsoft 365 permissions.
+- Keep the IT Admins MCP tool on end-user (`Invoker`) authentication so tenant requests use the caller's delegated access, not an administrator's shared connection.
 - Restrict the agent to an explicitly approved administrator security group. Keep owner-only access until that group is configured, and test with both a permitted user and a nonmember in the intended channel.
-- Use a dedicated Enterprise service account with only the required Message Center and Service Health access. Service Support Administrator also grants support-ticket permissions; the agent must still expose only read-only MCP operations.
+- Grant only the Microsoft Graph delegated permissions and user roles needed for the scenarios you enable. For this agent, expose only read-only IT Admins MCP operations.
 - Keep service-account credentials in an approved vault, retain MFA and Conditional Access, and arrange ownership, revocation, and reconnection procedures. Do not commit user credentials, connection tokens, or tenant-bound authentication configuration.
 - Leave email disconnected unless the optional reporting workflow is approved. Its task marker is not authentication. Restrict access to callers authorized to use the configured sender and recipients.
 - Review logs and diagnostics before sharing them because they may contain tenant or user data.
