@@ -30,7 +30,7 @@ function Read-Cases([string]$Path, [string[]]$Columns) {
 function Read-Sources([string]$Value, [string]$Context) {
     if ($Value -ceq 'None') { return @() }
     $sources = @($Value -split ';')
-    Assert-That (@($sources | Where-Object { $_ -cnotin @('Enterprise', 'Release', 'Learn') }).Count -eq 0) "Unknown source in $Context."
+    Assert-That (@($sources | Where-Object { $_ -cnotin @('ITAdmins', 'Release', 'Learn') }).Count -eq 0) "Unknown source in $Context."
     Assert-That (@($sources | Sort-Object -Unique).Count -eq $sources.Count) "Duplicate source in $Context."
     return $sources
 }
@@ -78,12 +78,12 @@ for ($index = 0; $index -lt $cases.Count; $index++) {
 }
 
 $expectedCoverage = @{
-    'Enterprise' = 5
+    'ITAdmins' = 5
     'Release' = 4
     'Learn' = 4
-    'Enterprise;Release' = 3
-    'Enterprise;Learn' = 2
-    'Enterprise;Learn;Release' = 4
+    'ITAdmins;Release' = 3
+    'ITAdmins;Learn' = 2
+    'ITAdmins;Learn;Release' = 4
     'None' = 3
 }
 Assert-That ($coverage.Count -eq $expectedCoverage.Count) 'Unexpected routing coverage categories.'
